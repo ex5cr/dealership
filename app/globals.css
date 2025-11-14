@@ -1,0 +1,351 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at 10% 20%, rgba(54, 109, 255, 0.08), transparent 42%),
+    radial-gradient(circle at 90% 15%, rgba(43, 182, 162, 0.1), transparent 45%),
+    linear-gradient(180deg, #05070c 0%, #030409 100%);
+  color: #f0f5ff;
+}
+
+main {
+  display: block;
+}
+
+.page-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(6, 10, 20, 0.6);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.page-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #66baff 0%, #3665ff 55%, #2bb6a2 100%);
+  transform-origin: left center;
+  transition: transform 90ms ease-out;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  margin: 0;
+}
+
+.page {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 6rem 1.5rem 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+@media (min-width: 768px) {
+  .page {
+    gap: 5rem;
+    padding: 7rem 2rem 7rem;
+  }
+}
+
+.dealership-hero {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .dealership-hero {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+  }
+}
+
+.dealership-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dealership-hero__eyebrow {
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: rgba(199, 215, 255, 0.6);
+}
+
+.dealership-hero__title {
+  margin: 0;
+  font-size: clamp(2.4rem, 2rem + 2vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #f6f8ff;
+}
+
+.dealership-hero__subtitle {
+  font-size: 1.05rem;
+  color: rgba(209, 222, 255, 0.75);
+  max-width: 34rem;
+}
+
+.dealership-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.dealership-hero__tags {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(12, 18, 32, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 36px -22px rgba(8, 16, 34, 0.9);
+  max-width: min(90%, 640px);
+}
+
+@media (max-width: 520px) {
+  .dealership-hero__tags {
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+  }
+}
+
+.dealership-hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(18, 24, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.dealership-hero__tag:hover {
+  transform: translateY(-2px);
+  border-color: rgba(102, 186, 255, 0.6);
+  background: rgba(28, 41, 66, 0.75);
+}
+
+.dealership-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1.45rem;
+  border-radius: 36px;
+  font-weight: 600;
+  transition:
+    transform 180ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+  cursor: pointer;
+  border: none;
+}
+
+.dealership-button--primary {
+  background: linear-gradient(135deg, #66baff, #3665ff);
+  color: #05070c;
+  box-shadow: 0 22px 45px -20px rgba(54, 101, 255, 0.9);
+}
+
+.dealership-button--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 48px -22px rgba(54, 101, 255, 1);
+}
+
+.dealership-button--ghost {
+  background: rgba(17, 25, 45, 0.55);
+  color: #f1f6ff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.dealership-button--ghost:hover {
+  transform: translateY(-2px);
+  border-color: rgba(102, 186, 255, 0.6);
+}
+
+.dealership-hero__stats {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .dealership-hero__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dealership-hero__stat {
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: rgba(15, 20, 36, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dealership-hero__stat-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(199, 215, 255, 0.55);
+}
+
+.dealership-hero__stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #f5f7ff;
+}
+
+.dealership-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dealership-section__title {
+  font-size: clamp(1.8rem, 1.5rem + 1vw, 2.4rem);
+  margin: 0;
+  font-weight: 600;
+  color: #f6f8ff;
+}
+
+.dealership-section__subtitle {
+  color: rgba(210, 225, 255, 0.75);
+  max-width: 40rem;
+  font-size: 1rem;
+}
+
+.dealership-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .dealership-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dealership-card {
+  padding: 1.65rem;
+  border-radius: 22px;
+  background: rgba(16, 22, 38, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 100%;
+}
+
+.dealership-card__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #f7f9ff;
+  margin: 0;
+}
+
+.dealership-card__body {
+  font-size: 0.95rem;
+  color: rgba(212, 225, 255, 0.72);
+  margin: 0;
+}
+
+.dealership-help {
+  display: grid;
+  gap: 1.75rem;
+  background: linear-gradient(140deg, rgba(28, 41, 66, 0.85), rgba(9, 13, 24, 0.95));
+  border-radius: 28px;
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 900px) {
+  .dealership-help {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.dealership-help__title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.8rem, 1.6rem + 1vw, 2.2rem);
+  font-weight: 600;
+}
+
+.dealership-help__copy {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(214, 226, 255, 0.75);
+}
+
+.dealership-faq {
+  display: grid;
+  gap: 1rem;
+}
+
+.dealership-faq__item {
+  padding: 1.4rem 1.6rem;
+  border-radius: 20px;
+  background: rgba(17, 25, 43, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dealership-faq__question {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #f6f8ff;
+}
+
+.dealership-faq__answer {
+  margin: 0;
+  color: rgba(210, 225, 255, 0.75);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
