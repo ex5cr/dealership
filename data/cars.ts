@@ -131,7 +131,7 @@ export const cars: CarModel[] = [
     name: 'Lumen S2',
     tagline: 'Luxury plug-in hybrid sportback',
     heroImage:
-      'https://images.unsplash.com/photo-1471444928139-48c5bf5173a2?auto=format&fit=crop&w=1400&q=80',
+      'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=80',
     basePrice: 54890,
     range: 540,
     zeroToSixty: 4.6,
